@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>鱼 — 字源书页</title>
+<style>
+  :root{
+    --ink:#141210;
+    --ink-soft:#2b2724;
+    --paper:#f7f3e9;
+    --rule:#141210;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--paper);
+    font-family:"Songti SC","STSong","SimSun","Noto Serif CJK SC",serif;
+    color:var(--ink);
+    display:flex;
+    justify-content:center;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  /* 书页本体：无外框、无灰边；四周留足安全边距（抖音叠 UI + 放大裁切时文字不贴边） */
+  .page{
+    position:relative;
+    width:1080px;
+    max-width:100%;
+    background:var(--paper);
+    padding:64px 84px 68px;
+  }
+  .frame{padding:0;}
+
+  /* 两列：左宽右窄（始终并排，一屏展示） */
+  .cols{
+    display:grid;
+    grid-template-columns:1fr 4px 140px;
+    gap:0;
+  }
+  .divider{background:var(--rule);}
+  .left{padding-right:24px;}
+  .right{padding-left:0;}
+
+  /* ---- 左列 ---- */
+  .head{
+    display:flex;
+    align-items:center;
+    gap:18px;
+    border-bottom:2px solid var(--rule);
+    padding-bottom:8px;
+  }
+  .zi{
+    font-family:"Kaiti SC","STKaiti","KaiTi","Songti SC",serif;
+    font-size:224px;
+    line-height:1;
+    font-weight:700;
+  }
+  .head-meta{
+    padding-top:6px;
+    font-size:30px;
+    letter-spacing:1px;
+  }
+  .head-meta .tag{
+    display:inline-block;
+    border:1px solid var(--rule);
+    padding:4px 16px;
+    font-size:26px;
+    letter-spacing:2px;
+  }
+
+  .fig{
+    margin:10px 0 6px;
+    text-align:center;
+  }
+  .fig img{
+    width:100%;
+    max-width:400px;
+    height:auto;
+    display:block;
+    margin:0 auto;
+    mix-blend-mode:multiply;
+    filter:contrast(1.35) brightness(1.06) grayscale(1);
+  }
+  .sec{margin-top:10px;}
+  .sec-h{margin-bottom:5px;}
+  .sec-h b{
+    background:var(--rule);
+    color:var(--paper);
+    font-size:28px;
+    letter-spacing:3px;
+    padding:6px 20px;
+    font-weight:600;
+  }
+  .shuowen{
+    font-family:"Kaiti SC","STKaiti","KaiTi",serif;
+    font-size:42px;
+    line-height:1.7;
+    letter-spacing:1px;
+  }
+  /* 每段之间留空行 */
+  .explain{
+    font-size:31px;
+    line-height:1.72;
+    text-align:justify;
+    margin:0 0 16px;
+  }
+  .explain:last-child{margin-bottom:0;}
+  .explain .em{font-weight:700;border-bottom:1px solid var(--rule);}
+  .derived{
+    font-size:29px;
+    line-height:1.65;
+    margin:0 0 16px;
+  }
+  .derived:last-child{margin-bottom:0;}
+  .derived .combo{font-weight:700;letter-spacing:1px;}
+
+  /* ---- 右列：只放字形图，无框、无文字 ---- */
+  .evol{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:8px;
+  }
+  .evol img{
+    width:100%;
+    height:auto;
+    display:block;
+    border:0;
+    background:transparent;
+    padding:0;
+    mix-blend-mode:multiply;
+  }
+
+  /* 窄屏：保持两列并排，整体缩放 */
+  @media (max-width:720px){
+    .page{padding:40px 44px 44px;}
+    .cols{grid-template-columns:1fr 3px 84px;}
+    .left{padding-right:12px;}
+    .head{gap:10px;padding-bottom:6px;}
+    .zi{font-size:118px;}
+    .head-meta{font-size:17px;}
+    .head-meta .tag{font-size:15px;padding:2px 8px;}
+    .fig{margin:8px 0;}
+    .sec{margin-top:8px;}
+    .sec-h b{font-size:17px;letter-spacing:2px;padding:4px 12px;}
+    .shuowen{font-size:25px;line-height:1.6;}
+    .explain{font-size:19px;line-height:1.6;margin-bottom:12px;}
+    .derived{font-size:18px;line-height:1.55;margin-bottom:12px;}
+    .evol{gap:6px;}
+  }
+</style>
+</head>
+<body>
+  <div class="page">
+    <div class="frame">
+      <div class="cols">
+        <!-- 左宽列 -->
+        <div class="left">
+          <div class="head">
+            <div class="zi">鱼</div>
+            <div class="head-meta">
+              <div><span class="tag">象形</span></div>
+              <div style="margin-top:8px;">水虫 · 象鱼之形</div>
+            </div>
+          </div>
+
+          <figure class="fig">
+            <img src="fish-sketch.png" alt="鱼的实例图" />
+          </figure>
+
+          <div class="sec">
+            <div class="sec-h"><b>说文解字</b></div>
+            <div class="shuowen">水虫也。象形。鱼尾与燕尾相似。凡鱼之属皆从鱼。</div>
+          </div>
+
+          <div class="sec">
+            <div class="sec-h"><b>造字法</b></div>
+            <p class="explain"><span class="em">“鱼”是一个古老的象形字。</span>在公元前 4800–前 4300 年的很多陶器上都有这种形状。那时候中原地区多水，鱼鳖随处可猎，甲骨文就是简笔的鱼形。</p>
+            <p class="explain">一般有两种写法：一种是两侧带有鱼鳍的，另一种是省去鱼鳍，尖头身子加扇形的鱼尾。<span class="em">这种字形今天被一些资料当作“冉”字，不过我认为“冉”就是“鱼”的异体字。</span></p>
+            <p class="explain">“鱼”的古音今天已经失传。一些地方读作 yai、yu、n，其中 n 音可能与“冉”字有关系。</p>
+            <p class="explain derived"><span class="combo">鲜 ＝ 鱼 ＋ 羊</span>羊一般都是白色的山羊，所以是鱼＋白色，也就是白色的鱼汤。鱼汤色白，味道鲜美。“鲜”的古音来自“羊”。</p>
+            <p class="explain derived"><span class="combo">鲁 ＝ 鱼 ＋ 口</span>鱼嘴无软舌，只有硬骨舌，不能发声，所以“鲁”有嘴笨、迟钝之义。</p>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- 右窄列：仅字形演变图，无框、无文字 -->
+        <div class="right">
+          <div class="evol">
+            <img src="../ziimgs/jjw/51075_00.png" alt="鱼 字形一" />
+            <img src="../ziimgs/jw/51075_12x.png" alt="鱼 字形二" />
+            <img src="../ziimgs/jw/51075_22x.png" alt="鱼 字形三" />
+            <img src="../ziimgs/jw/51075_02x.png" alt="鱼 字形四" />
+            <img src="../ziimgs/sw/51075_02x.png" alt="鱼 字形五" />
+            <img src="../ziimgs/zjw/51075_12x.png" alt="鱼 字形六" />
+            <img src="../ziimgs/zjw/51075_22x.png" alt="鱼 字形七" />
+            <img src="../ziimgs/zjw/51075_02x.png" alt="鱼 字形八" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

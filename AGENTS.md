@@ -125,8 +125,30 @@ en es de fr pt it ru ja ko vi th id ar hi tr ms fil bn fa ur nl pl uk sv da no f
 - JSON-LD 可被 `json.loads` 解析；hreflang 数量 = 38（37 + x-default）。
 - 完成后在 `.workbuddy/memory/当天日期.md` 追加一条简短记录。
 
-## 7. 沟通原则
+## 7. 首页字卡补充字形图
+
+根目录 `index.html` 的 270 张象形字卡，按同一数据库的 `img` 字段各取一张图放进 `.zi` 方块：
+
+- 目录优先级固定为 `jjw > jw > zjw > sw`，取该目录下字段中出现的第一张且文件真实存在的图。
+- 路径写为 `ziimgs/<db 中的相对路径>`（相对根目录 `index.html`），例如 `ziimgs/jjw/47816_12x.png`。
+- 结构：`<span class="zi"><img class="glyph-thumb" ... /><span class="zi-char">字</span></span>`，共用样式写在根 `index.html` 的内联样式里。
+- 数据库无记录或 `img` 为 `无相关图片` 的字（当前为 凸、凹、冉、兩、串、丄、䇂）只保留现代字，不放图片。
+
+## 8. 沟通原则
 
 - 用户只给 txt 内容/路径时，直接执行上述流程，不追问格式、翻译或样式。
 - 只有数据库记录和 `ziimgs/` 都找不到对应字，或源文件缺少字头时，才提问。
 - 汇报仅需：生成页面数、文件路径、图片数、例句数、任何异常。
+
+## 9. 首页多语言版本（index_<code>.html）
+
+参考 `r/<code>/yu-r.html` 的多语言处理方式，从根目录 `index.html` 生成 36 个 `index_<code>.html`（英文原版就是根 `index.html`，不生成 `index_en.html`）。
+
+- 语言代码（36 个，与词条页去掉 `en` 后一致）：
+  `es de fr pt it ru ja ko vi th id ar hi tr ms fil bn fa ur nl pl uk sv da no fi cs hu el km lo my ta zh-hant mn cn`
+- 生成脚本：`C:/Users/servi/AppData/Local/Temp/gen_index_lang.py`；i18n 文案数据源：`Temp/index_i18n_1.txt` ~ `index_i18n_6.txt`（每行 36 字段，用 `|` 分隔，字段含 title/description/导航/hero/各 section/12 主题名/footer 等）。注意：文案里不要用 ` | `（会被当分隔符），改用 ` — `。
+- 每页必须原样保留 270 张字卡和 263 张字形图（`.glyph-thumb`），只移除字卡的英文 gloss/story，`data-page-node-id` 属性可去掉。
+- 语义 lang 映射：`cn` → `zh-Hans`，`zh-hant` → `zh-Hant`，其余用语言代码本身；RTL（ar/fa/ur）加 `dir="rtl"`，其余 `ltr`。
+- 需本地化并同步：title / description / keywords / canonical / 38 条 hreflang / OG / Twitter / JSON-LD / 语言下拉（37 项：36 个 index_<code> + 根英文）/ 各 section 文案。
+- 生成完还要回头更新根 `index.html`：加 `.lang-picker` 下拉（36 个语言链接）、补 38 条 hreflang，保持根页 `<html lang="en">`（不加 dir）。
+- 收尾校验：每页 `cards=270`、`imgs=263`、`hreflang=38`、JSON-LD 可解析、语言下拉≥36、无残留英文区块标题（如 `Why learn Chinese through stories?`）。校验脚本：`Temp/verify_index_lang.py` 与 `Temp/verify_leftover.py`。
