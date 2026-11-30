@@ -35,7 +35,7 @@
   /* 两列：左宽右窄（始终并排，一屏展示） */
   .cols{
     display:grid;
-    grid-template-columns:1fr 4px 140px;
+    grid-template-columns:1fr 4px 100px;
     gap:0;
   }
   .divider{background:var(--rule);}
@@ -52,7 +52,7 @@
   }
   .zi{
     font-family:"Kaiti SC","STKaiti","KaiTi","Songti SC",serif;
-    font-size:30px;
+    font-size:24px;
     line-height:1;
     font-weight:700;
   }
@@ -135,10 +135,10 @@
   /* 窄屏：保持两列并排，整体缩放 */
   @media (max-width:720px){
     .page{padding:40px 44px 44px;}
-    .cols{grid-template-columns:1fr 3px 64px;}
+    .cols{grid-template-columns:1fr 3px 48px;}
     .left{padding-right:12px;}
     .head{gap:10px;padding-bottom:6px;}
-    .zi{font-size:38px;}
+    .zi{font-size:30px;}
     .head-meta{font-size:17px;}
     .head-meta .tag{font-size:15px;padding:2px 8px;}
     .fig{margin:8px 0;}
