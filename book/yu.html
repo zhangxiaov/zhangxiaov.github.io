@@ -28,7 +28,7 @@ body{
   width:1080px;
   max-width:100%;
   background:var(--paper);
-  padding:32px 32px 32px;
+  padding:12px 12px 12px;
 }
 .frame{padding:0;}
 
@@ -117,6 +117,7 @@ body{
 
 /* ---- 右列：只放字形图，无框、无文字 ---- */
 .evol{
+  margin-top: 30px;
   display:flex;
   flex-direction:column;
   align-items:center;
@@ -135,7 +136,7 @@ body{
 
 /* 窄屏：保持两列并排，整体缩放 */
 @media (max-width:720px){
-  .page{padding:40px 44px 44px;}
+  .page{padding:10px 14px 14px;}
   .cols{grid-template-columns:1fr 3px auto;}
   .left{padding-right:12px;}
   .head{gap:10px;padding-bottom:6px;}
