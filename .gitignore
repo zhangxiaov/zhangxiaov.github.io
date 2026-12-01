@@ -1,0 +1,5 @@
+# 工作区私有数据与记忆
+.workbuddy/
+
+# 视频生成项目（含 node_modules、成片、AI 场景图等大文件）
+video/

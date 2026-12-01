@@ -1,0 +1,157 @@
+/* 字源书页 · 780px 基准版式（PC 最大字号 23px） */
+:root{
+  --ink:#141210;
+  --ink-soft:#2b2724;
+  --paper:#f7f3e9;
+  --rule:#141210;
+}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+body{
+  background:var(--paper);
+  font-family:"Songti SC","STSong","SimSun","Noto Serif CJK SC",serif;
+  color:var(--ink);
+  display:flex;
+  justify-content:center;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* 书页本体：780px 基准，无外框、无灰边；四周留足安全边距 */
+.page{
+  position:relative;
+  width:780px;
+  max-width:100%;
+  background:var(--paper);
+  padding:9px;
+}
+.frame{padding:0;}
+
+/* 两列：左自适应文字，分割线，右侧字形图由图片撑开 */
+.cols{
+  display:grid;
+  grid-template-columns:1fr 3px auto;
+  gap:0;
+}
+.divider{background:var(--rule);}
+.left{padding-right:9px;}
+.right{padding-left:0;}
+
+/* ---- 左列 ---- */
+.head{
+  display:flex;
+  align-items:center;
+  gap:11px;
+  border-bottom:2px solid var(--rule);
+  padding-bottom:5px;
+}
+.zi{
+  font-family:"Kaiti SC","STKaiti","KaiTi","Songti SC",serif;
+  font-size:23px;
+  line-height:1;
+  font-weight:700;
+}
+.head-meta{
+  padding-top:4px;
+  font-size:17px;
+  letter-spacing:1px;
+}
+.head-meta .tag{
+  display:inline-block;
+  border:1px solid var(--rule);
+  padding:2px 9px;
+  font-size:15px;
+  letter-spacing:2px;
+}
+.fig{margin:6px 0 4px;text-align:center;}
+.fig img{
+  width:100%;
+  max-width:248px;
+  height:auto;
+  display:block;
+  margin:0 auto;
+  mix-blend-mode:multiply;
+  filter:contrast(1.35) brightness(1.06) grayscale(1);
+}
+.ph{
+  width:100%;
+  max-width:248px;
+  height:124px;
+  margin:0 auto;
+  border:1px dashed var(--ink-soft);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:var(--ink-soft);
+  font-size:12px;
+  letter-spacing:2px;
+}
+.sec{margin-top:6px;}
+.sec-h{margin-bottom:3px;}
+.sec-h b{
+  background:var(--rule);
+  color:var(--paper);
+  font-size:15px;
+  letter-spacing:1px;
+  padding:4px 12px;
+  font-weight:600;
+}
+.shuowen{
+  font-family:"Kaiti SC","STKaiti","KaiTi",serif;
+  font-size:23px;
+  line-height:1.65;
+  letter-spacing:1px;
+}
+/* 每段之间留空行 */
+.explain{
+  font-size:17px;
+  line-height:1.5;
+  text-align:justify;
+  margin:0 0 18px;
+}
+.explain:last-child{margin-bottom:0;}
+.explain .em{font-weight:700;border-bottom:1px solid var(--rule);}
+.derived{
+  font-size:16px;
+  line-height:1.5;
+  margin:0 0 18px;
+}
+.derived:last-child{margin-bottom:0;}
+.derived .combo{font-weight:700;letter-spacing:1px;}
+
+/* ---- 右列：只放字形图，无框、无文字 ---- */
+.evol{
+  margin-top:18px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:5px;
+}
+.evol img{
+  width:43px;
+  max-width:100%;
+  height:auto;
+  display:block;
+  border:0;
+  background:transparent;
+  padding:0;
+  mix-blend-mode:multiply;
+}
+
+/* 窄屏：保持两列并排，整体缩放（沿用原设定，暂不调整） */
+@media (max-width:720px){
+  .page{padding:10px 14px 14px;}
+  .cols{grid-template-columns:1fr 3px auto;}
+  .left{padding-right:12px;}
+  .head{gap:10px;padding-bottom:6px;}
+  .zi{font-size:30px;}
+  .head-meta{font-size:17px;}
+  .head-meta .tag{font-size:15px;padding:2px 8px;}
+  .fig{margin:8px 0;}
+  .sec{margin-top:8px;}
+  .sec-h b{font-size:17px;letter-spacing:2px;padding:4px 12px;}
+  .shuowen{font-size:17px;line-height:1.6;}
+  .explain{font-size:19px;line-height:1.6;margin-bottom:12px;}
+  .derived{font-size:18px;line-height:1.55;margin-bottom:12px;}
+  .evol{gap:6px;}
+  .evol img{width:64px;}
+}
