@@ -152,3 +152,36 @@ en es de fr pt it ru ja ko vi th id ar hi tr ms fil bn fa ur nl pl uk sv da no f
 - 需本地化并同步：title / description / keywords / canonical / 38 条 hreflang / OG / Twitter / JSON-LD / 语言下拉（37 项：36 个 index_<code> + 根英文）/ 各 section 文案。
 - 生成完还要回头更新根 `index.html`：加 `.lang-picker` 下拉（36 个语言链接）、补 38 条 hreflang，保持根页 `<html lang="en">`（不加 dir）。
 - 收尾校验：每页 `cards=270`、`imgs=263`、`hreflang=38`、JSON-LD 可解析、语言下拉≥36、无残留英文区块标题（如 `Why learn Chinese through stories?`）。校验脚本：`Temp/verify_index_lang.py` 与 `Temp/verify_leftover.py`。
+
+## 10. 字页目录结构（id 命名，新结构优先）
+
+**决策**：字页文件名用数据库 `sw.id`（唯一主键），不用字/拼音。原因：`id` 在 9115 行全唯一；跨库一致（鱼=51075）；`ziimgs/` 图片也用同一套 id；多语言下同一字 id 相同、只有语言目录不同，hreflang 天然一一对应。
+
+**目录结构**（新结构，与旧 `r/<lang>/yu-r.html` 并存，旧目录暂不删）：
+
+```
+/
+├── index.html + index_<code>.html   首页（保留现状）
+├── assets/
+│   ├── style.css                    旧词条页样式（r/assets/style.css 副本）
+│   ├── book.css                     全部 <lang>/<id>.html 字页 + book/yu.html
+│   ├── book-home.css                index_cn.html / index_cn_book.html
+│   ├── index.css                    根英文首页
+│   ├── index-l10n.css               35 个多语言首页
+│   └── main.js                      公共脚本占位（defer 引入）
+├── ziimgs/                          字形图（共享，按 id 命名）
+├── cn/51075.html                    简体中文 · 鱼
+├── en/51075.html                    英文 · 鱼
+└── <lang>/<id>.html                 其余语言/字同构
+```
+
+- 37 个语言目录：`en es de fr pt it ru ja ko vi th id ar hi tr ms fil bn fa ur nl pl uk sv da no fi cs hu el km lo my ta zh-hant mn cn`（与词条页一致，`cn`→`zh-Hans`、`zh-hant`→`zh-Hant`、ar/fa/ur 加 `dir="rtl"`）。
+- 从旧页迁移时的路径改写（目录少一层）：
+  - 图片 `../../ziimgs/` → `../ziimgs/`
+  - CSS：新字页外链 `../assets/book.css`；旧词条页 `../assets/style.css` 保持不变
+  - canonical / hreflang / og:url：`https://zhangxiaov.github.io/r/<lang>/yu-r.html` → `.../<lang>/<id>.html`
+  - 语言切换链接：`../<lang>/yu-r.html` → `../<lang>/<id>.html`
+  - 顺手清掉编辑器注入的 `data-page-node-id`
+- 分组只作为**首页展示维度 / JSON-LD 归类**，不进目录层级；目录按 `语言/id.html` 扁平组织，分组可随时调整而不动 URL。
+- 批量生成脚本：`C:/Users/servi/AppData/Local/Temp/gen_id_pages.py`（当前处理鱼 51075；扩字时把 `ID` 和源文件映射改成按 db 查询）。
+- 校验：每页 `canonical=1`、`hreflang=38`、语言切换 37、`imgs=8`、无 `data-page-node-id`、无 `/r/` 旧 URL；所有 img/css 路径真实存在；浏览器实渲染确认字形图加载。

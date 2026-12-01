@@ -139,19 +139,23 @@ body{
 
 /* 窄屏：保持两列并排，整体缩放（沿用原设定，暂不调整） */
 @media (max-width:720px){
-  .page{padding:10px 14px 14px;}
-  .cols{grid-template-columns:1fr 3px auto;}
-  .left{padding-right:12px;}
-  .head{gap:10px;padding-bottom:6px;}
+  html,body{overflow-x:hidden;}
+  .page{width:100%; max-width:100%; padding:10px 14px 14px;}
+  .cols{grid-template-columns:minmax(0,1fr) 3px auto;}
+  .left{padding-right:12px; min-width:0;}
+  .right{min-width:0;}
+  .head{gap:10px;padding-bottom:6px;flex-wrap:wrap;}
   .zi{font-size:30px;}
   .head-meta{font-size:17px;}
   .head-meta .tag{font-size:15px;padding:2px 8px;}
   .fig{margin:8px 0;}
+  .fig img,.ph{max-width:100%;}
   .sec{margin-top:8px;}
-  .sec-h b{font-size:17px;letter-spacing:2px;padding:4px 12px;}
+  .sec-h b{font-size:17px;letter-spacing:2px;padding:4px 12px;max-width:100%;}
   .shuowen{font-size:17px;line-height:1.6;}
   .explain{font-size:19px;line-height:1.6;margin-bottom:12px;}
   .derived{font-size:18px;line-height:1.55;margin-bottom:12px;}
+  .shuowen,.explain,.derived{overflow-wrap:anywhere;}
   .evol{gap:6px;}
   .evol img{width:64px;}
 }

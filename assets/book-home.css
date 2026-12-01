@@ -95,24 +95,30 @@ body{
 a{color:inherit}
 /* 桌面断点随 780px 基准内收；560px 手机断点保持原样 */
 @media (max-width:860px){
+  html,body{overflow-x:hidden}
   body{padding:0}
-  .book{width:100%; box-shadow:none}
+  .book{width:100%; max-width:100%; box-shadow:none}
   .leaf{padding:28px 20px 22px}
   .cover{padding:36px 20px 26px}
   .cover h1{font-size:80px}
   .cover .sub{font-size:28px}
   .big-title{font-size:32px}
-  .zgrid{grid-template-columns:repeat(6,1fr); gap:6px}
+  .zgrid{grid-template-columns:repeat(6,minmax(0,1fr)); gap:6px}
   .zcard .z{font-size:26px}
+  .item{grid-template-columns:56px minmax(0,1fr)}
   .vt{display:none}
 }
 @media (max-width:560px){
   .leaf{padding:26px 16px 22px}
-  .zgrid{grid-template-columns:repeat(5,1fr); gap:5px}
+  .zgrid{grid-template-columns:repeat(5,minmax(0,1fr)); gap:5px}
+  .zcard{min-width:0; padding:4px 2px}
   .zcard .z{font-size:24px}
   .zcard img{width:60%}
-  .item{grid-template-columns:48px 1fr; gap:10px}
+  .zcard .py{font-size:10px; overflow-wrap:anywhere}
+  .item{grid-template-columns:48px minmax(0,1fr); gap:10px}
   .item .no{font-size:32px}
   .item h3{font-size:23px}
   .item p{font-size:16px}
+  .leaf-top,.leaf-foot{flex-wrap:wrap; gap:4px}
+  .lead,.creed,.g-intro,.note,.colophon p{overflow-wrap:anywhere}
 }
