@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZiYuan App · Group → Character → Sentence</title>
+<link rel="stylesheet" href="assets/app.css">
+<link rel="stylesheet" href="assets/flow.css">
+</head>
+<body>
+<div class="theme-bar">
+  <span>Theme</span>
+  <button id="btnSeal" class="on" onclick="setTheme('seal')">Vermilion Paper</button>
+  <button id="btnMono" onclick="setTheme('mono')">Mono Ink</button>
+</div>
+
+<div class="stage">
+  <div class="phone">
+    <div class="status"><span>9:41</span><span class="icons">●●● ▰ 100%</span></div>
+    <div class="screen" id="screen"></div>
+    <div class="tabbar">
+      <a class="on" id="tabHome"><span class="ic">▦</span>CHARACTERS</a>
+      <a id="tabAbout"><span class="ic">◎</span>ABOUT</a>
+    </div>
+    <div class="home-ind"></div>
+  </div>
+</div>
+
+<script src="assets/flow-data.js"></script>
+<script>
+const D = window.FLOW;
+const screen = document.getElementById('screen');
+let view = {name:'home'};
+
+// 简繁归一：字库里的字多为繁体，句子用简体，这里建双向索引
+const ALL = D.groups.flatMap(g=>g.items);
+const byChar = {};
+ALL.forEach(it=>{
+  byChar[it.zi] = it;
+  if(it.simp && it.simp !== it.zi) byChar[it.simp] = it;
+});
+function findChar(z){ return byChar[z] || null; }
+
+function esc(s){return (s||'').replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));}
+
+function status(){return `<div class="status"><span>9:41</span><span class="icons">●●● ▰ 100%</span></div>`;}
+
+function render(){
+  if(view.name==='home') renderHome();
+  else if(view.name==='group') renderGroup(view.gi);
+  else if(view.name==='sent') renderSent(view.gi, view.zi, view.sentence);
+  else if(view.name==='about') renderAbout();
+}
+
+/* ---------- 视图1：首页分组 ---------- */
+function renderHome(){
+  let h = `<div class="v1-hero">
+    <div class="seal">字</div>
+    <h1>Pictographs</h1>
+    <p>Start with pictures. Learn 270 pictographs, then read the stories hidden in 4,000 characters.</p>
+    <div class="num"><b>${D.groups.reduce((a,g)=>a+g.count,0)}</b> characters · <b>${D.groups.length}</b> groups</div>
+  </div>`;
+  D.groups.forEach((g,i)=>{
+    const prev = g.items.slice(0,5).map(it=>{
+      if(it.img) return `<img src="${it.img}" alt="${esc(it.zi)}">`;
+      return `<span class="ph">${esc(it.zi)}</span>`;
+    }).join('');
+    h += `<div class="grp" onclick="openGroup(${i})">
+      <div class="top"><b>${esc(g.en||g.name)}</b><span class="cnt"><em>${g.count}</em> chars ›</span></div>
+      <div class="prev">${prev}<span class="more">+${g.count-5}</span></div>
+    </div>`;
+  });
+  screen.innerHTML = h;
+  setTab('tabHome');
+}
+
+/* ---------- 视图2：组字表 ---------- */
+function openGroup(gi){view={name:'group',gi};render();}
+function openChar(gi,zi){view={name:'sent',gi,zi,sentence:null};render();}
+
+function renderGroup(gi){
+  const g = D.groups[gi];
+  let h = `<div class="fl-hd">
+    <div class="back" onclick="view={name:'home'};render()">‹</div>
+    <div class="tt"><b>${esc(g.en||g.name)}</b><small>Group ${gi+1} of ${D.groups.length} · ${g.count} characters</small></div>
+  </div>
+  <div class="grp-hint">Tap a character to see it in a real sentence</div>
+  <div class="zgrid">`;
+  g.items.forEach(it=>{
+    const has = D.byZi[it.zi] ? ' dot' : '';
+    const pic = it.img ? `<img src="${it.img}" alt="${esc(it.zi)}">` : `<span class="ph">${esc(it.zi)}</span>`;
+    h += `<div class="zi${has}" onclick="openChar(${gi},'${esc(it.zi)}')">
+      ${pic}<div class="c">${esc(it.zi)}</div><div class="p">${esc(it.py)}</div>
+    </div>`;
+  });
+  h += `</div>`;
+  screen.innerHTML = h;
+  setTab('tabHome');
+}
+
+/* ---------- 视图3：句子页（三块） ---------- */
+function renderSent(gi, zi, forced){
+  // 该字的句子：优先用选中字生成的句子，否则用同焦点字的句子
+  let s = forced;
+  if(!s){
+    s = D.byZi[zi] || {zh:`这是 ${zi}。`,py:`zhè shì ${zi}`,en:`This is "${zi}"`,
+      cells:[['这','zhè','this'],['是','shì','is'],[zi,'', 'character']],
+      focus:zi, note:''};
+  }
+  const focus = s.focus;
+  // 焦点字详情：简繁归一查找
+  const info = findChar(focus);
+
+  let h = `<div class="s-head"><span class="lv">GROUP ${gi+1} · SENTENCE</span><span class="lv"><em>1</em> / 3</span></div>
+  <div class="fl-hd" style="padding-top:0">
+    <div class="back" onclick="view={name:'group',gi:${gi}};render()">‹</div>
+    <div class="tt"><b>See it in a sentence</b><small>Read the whole line, then understand each character</small></div>
+  </div>`;
+
+  /* 块1：拼音 / 汉字 / 英文 */
+  const zhHtml = s.cells.map(cell=>{
+    const ch = cell[0];
+    return ch===focus ? `<em>${esc(ch)}</em>` : esc(ch);
+  }).join('');
+  h += `<div class="blk">
+    <div class="tag"><span class="d"></span>THE SENTENCE</div>
+    <div class="sent">
+      <div class="py">${esc(s.py)}</div>
+      <div class="zh">${zhHtml}</div>
+      <div class="en">${esc(s.en)}</div>
+      <div class="tap">The highlighted character is the key to this sentence</div>
+    </div>
+  </div>`;
+
+  /* 块2：解释这个字 */
+  h += `<div class="blk blk2">
+    <div class="tag"><span class="d"></span>THIS CHARACTER · <em style="font-style:normal;color:var(--seal)">${esc(focus)}</em></div>
+    <div class="focus-hd">
+      <div class="fchar">${esc(focus)}</div>
+      <div class="ftx"><b>${esc(focus)} · ${esc(info?info.py:s.py.split(' ')[0])}</b><small>From picture to meaning</small></div>
+    </div>`;
+  if(info && info.evo && info.evo.length){
+    h += `<div class="evo">`;
+    info.evo.forEach(e=>{
+      if(e.src) h += `<div class="e"><img src="${e.src}" alt="${esc(focus)} ${e.label}"><div class="lb">${e.label}</div></div>`;
+      else h += `<div class="e"><div class="now">${esc(e.zi)}</div><div class="lb">${e.label}</div></div>`;
+    });
+    h += `</div>`;
+  }
+  if(s.formula && s.formula.length && s.result){
+    // 组合公式：每个部件显示 汉字 + 英文，结果同样 汉字 + 英文
+    const parts = s.formula.map(p=>`<span class="f"><b>${esc(p[0])}</b><small>${esc(p[1])}</small></span>`).join('<span class="op">＋</span>');
+    h += `<div class="formula">${parts}<span class="op eq">＝</span><span class="res"><b>${esc(s.result[0])}</b><small>${esc(s.result[1])}</small></span></div>`;
+  }
+  if(info && info.wy && info.wy.length){
+    h += `<div class="wy">${info.wy.map(w=>`<div class="w">${esc(w)}</div>`).join('')}</div>`;
+  }
+  h += `</div>`;
+
+  /* 块3：其他字统一简释 */
+  h += `<div class="blk blk3">
+    <div class="tag"><span class="d"></span>OTHER WORDS · brief</div>
+    <div class="others">`;
+  s.cells.forEach(c=>{
+    if(c[0]===focus) return;
+    h += `<div class="oc"><span class="c">${esc(c[0])}</span><span class="p">${esc(c[1])}</span><span class="g">${esc(c[2])}</span></div>`;
+  });
+  h += `</div>`;
+  if(s.note) h += `<div class="note">${esc(s.note)}</div>`;
+  else h += `<div class="note">Know <b>${esc(focus)}</b>, and the whole sentence makes sense. No memorizing.</div>`;
+  h += `</div>`;
+
+  screen.innerHTML = h;
+  screen.scrollTop = 0;
+  setTab('tabHome');
+}
+
+/* ---------- 关于页 ---------- */
+function renderAbout(){
+  screen.innerHTML = `<div class="fl-hd">
+    <div class="back" onclick="view={name:'home'};render()">‹</div>
+    <div class="tt"><b>About</b><small>The method behind this app</small></div>
+  </div>
+  <div class="v1-hero">
+    <div class="seal">字</div>
+    <h1>Learn to read,<br>not memorize.</h1>
+    <p>Most apps make you memorize characters one by one. This one shows you why a character looks the way it does — so you understand it, and remember it.</p>
+    <div class="num"><b>270</b> pictographs → <b>700</b> components → <b>4,000+</b> characters</div>
+  </div>
+  <div class="grp" style="cursor:default">
+    <div class="top"><b>Zhang Xinwei · 张新伟</b></div>
+    <div class="grp-hint" style="padding:0">15 years studying oracle bone script. Author of the character-story system.</div>
+  </div>`;
+  setTab('tabAbout');
+}
+
+function setTab(id){
+  document.getElementById('tabHome').classList.toggle('on', id==='tabHome');
+  document.getElementById('tabAbout').classList.toggle('on', id==='tabAbout');
+}
+document.getElementById('tabHome').onclick=()=>{view={name:'home'};render();};
+document.getElementById('tabAbout').onclick=()=>{view={name:'about'};render();};
+
+/* ---------- 主题切换（含 hash） ---------- */
+function setTheme(t){
+  if(t==='mono'){document.body.classList.add('mono');location.hash='mono';}
+  else{document.body.classList.remove('mono');location.hash='';}
+  document.getElementById('btnSeal').classList.toggle('on',t!=='mono');
+  document.getElementById('btnMono').classList.toggle('on',t==='mono');
+}
+if(location.hash==='#mono') setTheme('mono');
+render();
+</script>
+</body>
+</html>

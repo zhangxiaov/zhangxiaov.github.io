@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>汉字的故事 · 首页改造示范（张新伟）</title>
+<meta name="description" content="首页 UI 改造示范：270 象形字、700 会意部首、4000+ 汉字的体系可视化。线上首页 index_cn.html 未改动。">
+<link rel="stylesheet" href="assets/home-redesign.css">
+<script src="assets/search-cn.js" defer></script>
+<script src="assets/main.js" defer></script>
+</head>
+<body>
+<div class="book">
+
+<!-- ============ 封面 ============ -->
+<section class="leaf cover">
+  <div class="leaf-top"><span class="leaf-kicker">甲骨文 · 象形字</span><span class="folio">第 一 页</span></div>
+  <div class="eyebrow">汉字的故事 · 一部可翻阅的字帖</div>
+  <h1>汉字</h1>
+  <div class="sub">从故事开始</div>
+  <div class="rule"></div>
+  <div class="seal">字源<br>手记</div>
+  <div class="sample">
+    <div>
+      <div class="pic">
+        <svg viewBox="0 0 100 80" role="img" aria-label="鱼的图画">
+          <g fill="none" stroke="#1f2328" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 40 C35 22 65 22 78 40 C65 58 35 58 20 40 Z"/>
+            <path d="M78 40 L94 26 L94 54 Z"/>
+            <circle cx="34" cy="38" r="2" fill="#1f2328"/>
+            <path d="M50 30 L50 50"/>
+          </g>
+        </svg>
+      </div>
+      <span class="cap">图画</span>
+    </div>
+    <span class="arr">→</span>
+    <div>
+      <div class="pic"><img src="ziimgs/jjw/51075_00.png" alt="鱼的甲骨文"></div>
+      <span class="cap">甲骨文</span>
+    </div>
+    <span class="arr">→</span>
+    <div>
+      <div class="modern">鱼</div>
+      <span class="cap">今字</span>
+    </div>
+  </div>
+  <p class="creed">汉字最初是图画。沿着每个字形回到它所描绘的事物——太阳、羊、鱼——学中文就不再是背笔画。</p>
+  <div class="stats">
+    <div class="st"><div class="num">270</div><div class="lbl">象形字</div></div>
+    <div class="st"><div class="num">700</div><div class="lbl">会意部首</div></div>
+    <div class="st"><div class="num">4000+</div><div class="lbl">汉字</div></div>
+  </div>
+  <form class="zsearch-form" autocomplete="off" onsubmit="return false">
+    <label class="zsearch-label" for="zi-search">单字检索</label>
+    <div class="zsearch-row">
+      <input id="zi-search" class="zsearch-input" type="search" placeholder="输入一个字，如 鱼 / 魚" aria-label="输入单字搜索字源">
+      <button class="zsearch-btn" type="submit">查字源</button>
+    </div>
+    <div class="zsearch-results" hidden></div>
+  </form>
+  <div class="author">张新伟　编著</div>
+  <div class="leaf-foot"><span>张新伟 · 汉字故事</span><span class="b">示范版</span></div>
+</section>
+
+<!-- ============ 体系页 ============ -->
+<section class="leaf">
+  <div class="leaf-top"><span class="leaf-kicker">体系 · 三层造字</span><span class="folio">第 二 页</span></div>
+  <div class="sec-h">体系</div>
+  <h2 class="big-title">一个字，如何长成一部字典</h2>
+  <p class="lead">汉字不是几千个需要死记的符号，而是一套可以推导的系统。三层结构，从图画一路生长到今天的常用字。</p>
+
+  <div class="pyramid">
+    <div class="tier t1">
+      <div class="tno">壹</div>
+      <div><div><span class="tnum">270</span><span class="tname">象形字</span></div><div class="tdesc">描画看得见的事物，是整个体系的地基</div></div>
+      <div class="tzi">日 山 人 鱼</div>
+    </div>
+    <div class="grow">▼　组合</div>
+    <div class="tier t2">
+      <div class="tno">贰</div>
+      <div><div><span class="tnum">700</span><span class="tname">会意部首</span></div><div class="tdesc">把两个以上的图画合起来，生出新的意义</div></div>
+      <div class="tzi">鲜 林 休</div>
+    </div>
+    <div class="grow">▼　推演</div>
+    <div class="tier t3">
+      <div class="tno">叁</div>
+      <div><div><span class="tnum">4000+</span><span class="tname">汉字</span></div><div class="tdesc">用有限构件无限组合，覆盖日常读写</div></div>
+      <div class="tzi">鮮 鯀 鳥</div>
+    </div>
+  </div>
+
+  <div class="author-note"><b>作者手记　</b>这套三层体系，是十五年甲骨文与字形研究一点点梳理出来的。它不是学界的主流分类，而是我给学习者的一条捷径：先认识源头，再理解组合，剩下的字便能自己推导。</div>
+  <div class="leaf-foot"><span>张新伟 · 汉字故事</span><span>◦</span></div>
+</section>
+
+<!-- ============ 读法演示页 ============ -->
+<section class="leaf">
+  <div class="leaf-top"><span class="leaf-kicker">读法 · 以鱼为例</span><span class="folio">第 三 页</span></div>
+  <div class="sec-h">读法</div>
+  <h2 class="big-title">怎样读懂一个字</h2>
+  <p class="lead">每个字页都走同一条路径：从图画出发，经过古文字，回到今天能读懂的字。</p>
+
+  <div class="flow">
+    <div class="step">
+      <div class="box">
+        <svg viewBox="0 0 100 80" role="img" aria-label="鱼的图画">
+          <g fill="none" stroke="#1f2328" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 40 C35 22 65 22 78 40 C65 58 35 58 20 40 Z"/><path d="M78 40 L94 26 L94 54 Z"/>
+            <circle cx="34" cy="38" r="2" fill="#1f2328"/><path d="M50 30 L50 50"/>
+          </g>
+        </svg>
+      </div>
+      <div class="slabel">① 图画</div>
+    </div>
+    <div class="farr">→</div>
+    <div class="step"><div class="box"><img src="ziimgs/jjw/51075_00.png" alt="鱼 甲骨文"></div><div class="slabel">② 古文字</div></div>
+    <div class="farr">→</div>
+    <div class="step"><div class="box"><img src="ziimgs/jw/51143_02x.png" alt="鲜 金文"></div><div class="slabel">③ 看组合</div></div>
+    <div class="farr">→</div>
+    <div class="step"><div class="box big">鲜</div><div class="slabel">④ 读懂今字</div></div>
+  </div>
+
+  <div class="formula">
+    <div class="ftitle">造字公式 · 一个图画解释一串字</div>
+    <div class="frow">
+      <div class="fpart"><img src="ziimgs/jjw/51075_00.png" alt="鱼"><span class="fz">鱼</span></div>
+      <span class="fop">＋</span>
+      <div class="fpart"><img src="ziimgs/jjw/46021_02x.png" alt="羊"><span class="fz">羊</span></div>
+      <span class="feq">=</span>
+      <div class="fpart"><span class="fres">鲜</span></div>
+    </div>
+    <div class="fnote">鱼与羊都是古人熟悉的鲜美之物，合在一起便是「鲜」。学会「鱼」「羊」两个源头字，「鲜」就不必死记——这就是汉字公式的力量。</div>
+  </div>
+  <div class="leaf-foot"><span>张新伟 · 汉字故事</span><span>◦</span></div>
+</section>
+
+<!-- ============ 字汇页 ============ -->
+<section class="leaf">
+  <div class="leaf-top"><span class="leaf-kicker">字汇 · 从这些字开始</span><span class="folio">第 四 页</span></div>
+  <div class="g-head"><span class="gname">入门字汇</span><span class="gcount">图画最清晰的一组</span></div>
+  <p class="g-intro">从这些象形字开始，再沿着每篇故事里的相关字继续，学中文就变成一件有线索的事。</p>
+  <div class="zgrid">
+    <a class="zcard" href="cn/47816.html"><span class="no">01</span><img src="ziimgs/jjw/47816_12x.png" alt="日"><span class="z">日</span><span class="py">rì</span></a>
+    <a class="zcard" href="cn/49405.html"><span class="no">02</span><img src="ziimgs/jjw/49405_00.png" alt="山"><span class="z">山</span><span class="py">shān</span></a>
+    <a class="zcard" href="cn/48545.html"><span class="no">03</span><img src="ziimgs/jjw/48545_22x.png" alt="人"><span class="z">人</span><span class="py">rén</span></a>
+    <a class="zcard" href="cn/44542.html"><span class="no">04</span><img src="ziimgs/jjw/44542_02x.png" alt="口"><span class="z">口</span><span class="py">kǒu</span></a>
+    <a class="zcard" href="cn/45795.html"><span class="no">05</span><img src="ziimgs/jjw/45795_12x.png" alt="目"><span class="z">目</span><span class="py">mù</span></a>
+    <a class="zcard" href="cn/49957.html"><span class="no">06</span><img src="ziimgs/jjw/49957_22x.png" alt="火"><span class="z">火</span><span class="py">huǒ</span></a>
+    <a class="zcard" href="cn/52622.html"><span class="no">07</span><img src="ziimgs/jjw/52622_12x.png" alt="田"><span class="z">田</span><span class="py">tián</span></a>
+    <a class="zcard" href="cn/51593.html"><span class="no">08</span><img src="ziimgs/jjw/51593_12x.png" alt="女"><span class="z">女</span><span class="py">nǚ</span></a>
+  </div>
+  <div class="leaf-foot"><span>张新伟 · 汉字故事</span><span>◦</span></div>
+</section>
+
+<!-- ============ 封底 ============ -->
+<section class="leaf colophon">
+  <div class="leaf-top"><span class="leaf-kicker">汉字的故事</span><span class="folio">第 五 页</span></div>
+  <div class="mark">卷终</div>
+  <p>二百七十象形字 · 十二卷 · 一部可翻阅的字帖</p>
+  <p>字形解读为作者个人研究，非学界主流共识，仅供同好参考。</p>
+  <div class="rule"></div>
+  <p>© 2026 张新伟 · 汉字故事与甲骨文字源</p>
+  <div class="leaf-foot"><span>张新伟 · 汉字故事</span><span class="b">示范版 · 线上首页未改动</span></div>
+</section>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>字源 App 原型</title>
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+
+<div class="theme-bar">
+  <span class="lab">配色主题</span>
+  <button type="button" class="on" data-theme="seal">朱砂宣纸</button>
+  <button type="button" data-theme="mono">黑白素印</button>
+</div>
+
+<!-- ============ 屏 1：首页 ============ -->
+<div>
+<div class="phone">
+  <div class="status"><span>9:41</span><span class="icons">
+    <svg width="17" height="11" viewBox="0 0 17 11"><path fill="#1a1815" d="M1 8h2v3H1zm4-2h2v5H5zm4-2h2v7H9zm4-3h2v10h-2z"/></svg>
+    <svg width="16" height="12" viewBox="0 0 16 12"><path fill="#1a1815" d="M8 10.5 1 3.6C4.3.5 11.7.5 15 3.6z"/></svg>
+    <svg width="25" height="12" viewBox="0 0 25 12"><rect x="1" y="1" width="20" height="10" rx="3" fill="none" stroke="#1a1815" stroke-width="1.2"/><rect x="3" y="3" width="15" height="6" rx="1.5" fill="#1a1815"/><rect x="22" y="4" width="2" height="4" rx="1" fill="#1a1815"/></svg>
+  </span></div>
+  <div class="nav">
+    <div class="brand"><div class="logo">源</div><div><b>字源</b><small>汉字的故事</small></div></div>
+    <div class="round"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#1a1815" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="M16 16l5 5"/></svg></div>
+  </div>
+  <div class="screen">
+    <div class="search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#9a9386" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M16 16l5 5"/></svg><span>查一个字，看它从哪来</span><span class="key">🔍</span></div>
+    <div class="body">
+      <div class="sec-title"><b>今日一字</b><em>12月2日 · 鱼</em></div>
+      <div class="hero">
+        <div class="lab">象形 · 水中之鱼</div>
+        <div class="row">
+          <div class="glyph">
+            <img src="ziimgs/jjw/51075_00.png" alt="鱼 甲骨文">
+            <span class="sep">›</span>
+            <img src="ziimgs/jw/51075_12x.png" alt="鱼 金文">
+            <span class="sep">›</span>
+            <img src="ziimgs/sw/51075_02x.png" alt="鱼 小篆">
+          </div>
+          <div class="info">
+            <div class="zi">鱼 yú</div>
+            <div class="py">象水中游动的鱼，有网状纹理</div>
+            <div class="desc">从图画到甲骨，再到今天的「鱼」。一笔一画，都是它原本的样子。</div>
+            <div class="go">读它的故事 →</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="stats">
+        <div><b>270</b><span>象形字</span></div>
+        <div><b>700</b><span>会意部首</span></div>
+        <div><b>4000+</b><span>汉字</span></div>
+      </div>
+
+      <div class="sec-title"><b>按类浏览</b><em>造字法</em></div>
+      <div class="cats">
+        <div class="cat"><i>日</i><span>象形</span></div>
+        <div class="cat"><i>休</i><span>会意</span></div>
+        <div class="cat"><i>江</i><span>形声</span></div>
+        <div class="cat"><i>上</i><span>指事</span></div>
+      </div>
+
+      <div class="sec-title"><b>从这里开始</b><em>入门字卡</em></div>
+      <div class="cards-h">
+        <a class="zc" href="cn/47816.html"><img src="ziimgs/jjw/47816_12x.png" alt="日"><b>日</b><span>rì · 太阳</span></a>
+        <a class="zc" href="cn/49405.html"><img src="ziimgs/jjw/49405_00.png" alt="山"><b>山</b><span>shān · 山峦</span></a>
+        <a class="zc" href="cn/47056.html"><img src="ziimgs/jjw/47056_12x.png" alt="木"><b>木</b><span>mù · 树木</span></a>
+        <a class="zc" href="cn/49957.html"><img src="ziimgs/jjw/49957_22x.png" alt="火"><b>火</b><span>huǒ · 火焰</span></a>
+        <a class="zc" href="cn/51075.html"><img src="ziimgs/jjw/51075_00.png" alt="鱼"><b>鱼</b><span>yú · 游鱼</span></a>
+      </div>
+    </div>
+  </div>
+  <div class="tabbar">
+    <div class="home-ind"></div>
+    <a href="#" class="on"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg>首页</a>
+    <a href="#"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>字汇</a>
+    <a href="#"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-8-5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 6-8 11-8 11z"/></svg>收藏</a>
+    <a href="#"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg>我的</a>
+  </div>
+</div>
+<div class="cap"><b>① 首页</b>今日一字 · 搜索 · 体系数字 · 分类 · 入门字卡</div>
+</div>
+
+<!-- ============ 屏 2：字汇 ============ -->
+<div>
+<div class="phone">
+  <div class="status"><span>9:41</span><span class="icons">
+    <svg width="17" height="11" viewBox="0 0 17 11"><path fill="#1a1815" d="M1 8h2v3H1zm4-2h2v5H5zm4-2h2v7H9zm4-3h2v10h-2z"/></svg>
+    <svg width="16" height="12" viewBox="0 0 16 12"><path fill="#1a1815" d="M8 10.5 1 3.6C4.3.5 11.7.5 15 3.6z"/></svg>
+    <svg width="25" height="12" viewBox="0 0 25 12"><rect x="1" y="1" width="20" height="10" rx="3" fill="none" stroke="#1a1815" stroke-width="1.2"/><rect x="3" y="3" width="15" height="6" rx="1.5" fill="#1a1815"/><rect x="22" y="4" width="2" height="4" rx="1" fill="#1a1815"/></svg>
+  </span></div>
+  <div class="nav"><div class="brand"><div class="logo">源</div><div><b>字源</b><small>汉字的故事</small></div></div><div class="round"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#1a1815" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="M16 16l5 5"/></svg></div></div>
+  <div class="screen">
+    <div class="search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#9a9386" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M16 16l5 5"/></svg><span>搜索 4000+ 个汉字</span></div>
+    <div class="body">
+      <div class="chips"><span class="chip on">全部</span><span class="chip">天象</span><span class="chip">山川</span><span class="chip">草木</span><span class="chip">鸟兽</span><span class="chip">人身</span><span class="chip">器物</span></div>
+      <div class="sec-title"><b>天象</b><em>12 字</em></div>
+      <div class="grid">
+        <a class="zc" href="cn/47816.html"><img src="ziimgs/jjw/47816_12x.png" alt="日"><b>日</b><span>rì</span></a>
+        <a class="zc" href="cn/47947.html"><img src="ziimgs/jjw/47947_12x.png" alt="夕"><b>夕</b><span>xī</span></a>
+        <a class="zc" href="cn/51073.html"><img src="ziimgs/jjw/51073_12x.png" alt="云"><b>云</b><span>yún</span></a>
+        <a class="zc" href="cn/44003.html"><img src="ziimgs/jjw/44003_01x.png" alt="气"><b>气</b><span>qì</span></a>
+        <a class="zc" href="cn/47926.html"><img src="ziimgs/jjw/47926_02x.png" alt="晶"><b>晶</b><span>jīng</span></a>
+        <a class="zc" href="cn/48067.html"><img src="ziimgs/jjw/48067_02x.png" alt="秋"><b>秋</b><span>qiū</span></a>
+        <a class="zc" href="cn/51013.html"><img src="ziimgs/jjw/51013_02x.png" alt="冬"><b>冬</b><span>dōng</span></a>
+        <a class="zc" href="cn/51027.html"><img src="ziimgs/jw/51027_02x.png" alt="电"><b>电</b><span>diàn</span></a>
+        <a class="zc" href="cn/53219.html"><img src="ziimgs/jjw/53219_22x.png" alt="申"><b>申</b><span>shēn</span></a>
+      </div>
+      <div class="sec-title" style="margin-top:20px"><b>山川</b><em>11 字</em></div>
+      <div class="grid">
+        <a class="zc" href="cn/49405.html"><img src="ziimgs/jjw/49405_00.png" alt="山"><b>山</b><span>shān</span></a>
+        <a class="zc" href="cn/52476.html"><img src="ziimgs/jjw/52476_00.png" alt="土"><b>土</b><span>tǔ</span></a>
+        <a class="zc" href="cn/52622.html"><img src="ziimgs/jjw/52622_12x.png" alt="田"><b>田</b><span>tián</span></a>
+        <a class="zc" href="cn/50979.html"><img src="ziimgs/jjw/50979_22x.png" alt="川"><b>川</b><span>chuān</span></a>
+        <a class="zc" href="cn/55383.html"><img src="ziimgs/jjw/55383_12x.png" alt="阜"><b>阜</b><span>fù</span></a>
+        <a class="zc" href="cn/47546.html"><img src="ziimgs/jjw/47546_12x.png" alt="回"><b>回</b><span>huí</span></a>
+      </div>
+    </div>
+  </div>
+  <div class="tabbar">
+    <div class="home-ind"></div>
+    <a href="#"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg>首页</a>
+    <a href="#" class="on"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>字汇</a>
+    <a href="#"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-8-5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 6-8 11-8 11z"/></svg>收藏</a>
+    <a href="#"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg>我的</a>
+  </div>
+</div>
+<div class="cap"><b>② 字汇</b>搜索 · 分类筛选 · 字卡网格，点字进入详情</div>
+</div>
+
+<!-- ============ 屏 3：字详情 ============ -->
+<div>
+<div class="phone">
+  <div class="status"><span>9:41</span><span class="icons">
+    <svg width="17" height="11" viewBox="0 0 17 11"><path fill="#1a1815" d="M1 8h2v3H1zm4-2h2v5H5zm4-2h2v7H9zm4-3h2v10h-2z"/></svg>
+    <svg width="16" height="12" viewBox="0 0 16 12"><path fill="#1a1815" d="M8 10.5 1 3.6C4.3.5 11.7.5 15 3.6z"/></svg>
+    <svg width="25" height="12" viewBox="0 0 25 12"><rect x="1" y="1" width="20" height="10" rx="3" fill="none" stroke="#1a1815" stroke-width="1.2"/><rect x="3" y="3" width="15" height="6" rx="1.5" fill="#1a1815"/><rect x="22" y="4" width="2" height="4" rx="1" fill="#1a1815"/></svg>
+  </span></div>
+  <div class="detail-head" style="padding:8px 20px 0">
+    <div class="back"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1a1815" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg></div>
+    <b>字源</b>
+    <div class="back"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1a1815" stroke-width="2"><path d="M12 21s-8-5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 6-8 11-8 11z"/></svg></div>
+  </div>
+  <div class="screen">
+    <div class="body">
+      <div class="detail-hero"><div class="big">鱼</div><div class="py">yú · 象形 · 鱼部</div></div>
+      <div class="evo">
+        <figure><img src="ziimgs/jjw/51075_00.png" alt="甲骨文"><figcaption>陶文</figcaption></figure>
+        <span class="arrow">›</span>
+        <figure><img src="ziimgs/jw/51075_12x.png" alt="金文"><figcaption>金文</figcaption></figure>
+        <span class="arrow">›</span>
+        <figure><img src="ziimgs/jw/51075_02x.png" alt="小篆"><figcaption>小篆</figcaption></figure>
+        <span class="arrow">›</span>
+        <figure><span class="now" style="font-family:'Kaiti SC','STKaiti','KaiTi',serif;font-size:42px">鱼</span><figcaption>今字</figcaption></figure>
+      </div>
+      <div class="card">
+        <h4>造字法</h4>
+        <p>象形，象水中游动的鱼且有网状纹理的形状。</p>
+        <p>私以为鱼与冉是一字，象平躺的鱼的样子——冉是鱼的简写，象两个叠加的入字，从内部伸出的入像下部的鱼鳍。</p>
+      </div>
+      <div class="card">
+        <h4>汉字公式</h4>
+        <div class="formula">
+          <img src="ziimgs/jjw/51075_00.png" alt="鱼">
+          <span class="op">＋</span>
+          <img src="ziimgs/jjw/44487_00.png" alt="羊">
+          <span class="op">＝</span>
+          <span class="res">鲜</span>
+        </div>
+        <p style="font-size:12px;color:#6b6459;margin:0">鱼 + 羊，会意鱼肉鲜嫩洁白的样子。治大国若烹小鲜。</p>
+      </div>
+      <div class="card">
+        <h4>说文解字</h4>
+        <p>魚，水蟲也。象形。魚尾與燕尾相似。凡魚之屬皆从魚。</p>
+      </div>
+    </div>
+  </div>
+  <div class="tabbar">
+    <div class="home-ind"></div>
+    <a href="#"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg>首页</a>
+    <a href="#" class="on"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>字汇</a>
+    <a href="#"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-8-5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 6-8 11-8 11z"/></svg>收藏</a>
+    <a href="#"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg>我的</a>
+  </div>
+</div>
+<div class="cap"><b>③ 字详情</b>字形演变时间轴 · 造字法 · 汉字公式卡 · 说文解字</div>
+</div>
+
+<!-- ============ 屏 4：我的 ============ -->
+<div>
+<div class="phone">
+  <div class="status"><span>9:41</span><span class="icons">
+    <svg width="17" height="11" viewBox="0 0 17 11"><path fill="#1a1815" d="M1 8h2v3H1zm4-2h2v5H5zm4-2h2v7H9zm4-3h2v10h-2z"/></svg>
+    <svg width="16" height="12" viewBox="0 0 16 12"><path fill="#1a1815" d="M8 10.5 1 3.6C4.3.5 11.7.5 15 3.6z"/></svg>
+    <svg width="25" height="12" viewBox="0 0 25 12"><rect x="1" y="1" width="20" height="10" rx="3" fill="none" stroke="#1a1815" stroke-width="1.2"/><rect x="3" y="3" width="15" height="6" rx="1.5" fill="#1a1815"/><rect x="22" y="4" width="2" height="4" rx="1" fill="#1a1815"/></svg>
+  </span></div>
+  <div class="nav"><div class="brand"><div class="logo">源</div><div><b>字源</b><small>汉字的故事</small></div></div><div class="round"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#1a1815" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 0 0-.1-1l2-1.5-2-3.4-2.4 1a7 7 0 0 0-1.7-1L14.5 3h-4l-.3 2.1a7 7 0 0 0-1.7 1l-2.4-1-2 3.4 2 1.5a7 7 0 0 0 0 2l-2 1.5 2 3.4 2.4-1a7 7 0 0 0 1.7 1l.3 2.1h4l.3-2.1a7 7 0 0 0 1.7-1l2.4 1 2-3.4-2-1.5a7 7 0 0 0 .1-1z"/></svg></div></div>
+  <div class="screen">
+    <div class="body">
+      <div class="profile">
+        <div class="avatar">张</div>
+        <h3>张新伟</h3>
+        <p>15 年甲骨文业余研究 · 汉字构成体系</p>
+      </div>
+      <div class="sec-title"><b>这套体系</b><em>从图画到汉字</em></div>
+      <div class="pyr">
+        <div class="lv"><div class="n">270</div><div class="t">象形字<small>一切汉字的源头，字形就是图画</small></div></div>
+        <div class="lv"><div class="n">700</div><div class="t">会意部首<small>字与字组合，生出新的意义</small></div></div>
+        <div class="lv"><div class="n">4000+</div><div class="t">汉字<small>用公式，推导出整个汉字体系</small></div></div>
+      </div>
+      <div class="sec-title"><b>更多</b></div>
+      <div class="list">
+        <div class="li"><span>我收藏的字</span><em>12 个 ›</em></div>
+        <div class="li"><span>每日一字提醒</span><em>已开启 ›</em></div>
+        <div class="li"><span>关于作者</span><em>›</em></div>
+        <div class="li"><span>版本</span><em>1.0 原型</em></div>
+      </div>
+    </div>
+  </div>
+  <div class="tabbar">
+    <div class="home-ind"></div>
+    <a href="#"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg>首页</a>
+    <a href="#"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>字汇</a>
+    <a href="#"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-8-5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 6-8 11-8 11z"/></svg>收藏</a>
+    <a href="#" class="on"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg>我的</a>
+  </div>
+</div>
+<div class="cap"><b>④ 我的</b>作者署名 · 270/700/4000+ 体系 · 收藏与设置</div>
+</div>
+
+
+<script>
+(function(){
+  var btns = document.querySelectorAll(".theme-bar button");
+  function apply(name){
+    if(name === "mono") document.body.classList.add("mono");
+    else document.body.classList.remove("mono");
+    btns.forEach(function(b){ b.classList.toggle("on", b.dataset.theme === name); });
+  }
+  btns.forEach(function(b){
+    b.addEventListener("click", function(){ apply(b.dataset.theme); });
+  });
+  // 支持 URL #mono 直接打开黑白主题
+  if(location.hash === "#mono") apply("mono");
+})();
+</script>
+</body>
+</html>

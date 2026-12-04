@@ -32,7 +32,8 @@ body{
   grid-template-columns:1fr 3px auto;
   gap:0;
 }
-.divider{background:var(--rule);}
+/* 中间黑线：内容少时也贯通整屏（减去 .page 上下 padding 9px×2） */
+.divider{background:var(--rule);min-height:calc(100vh - 18px);}
 .left{padding-right:9px;}
 .right{padding-left:0;}
 
@@ -142,6 +143,7 @@ body{
   html,body{overflow-x:hidden;}
   .page{width:100%; max-width:100%; padding:10px 14px 14px;}
   .cols{grid-template-columns:minmax(0,1fr) 3px auto;}
+  .divider{min-height:calc(100vh - 24px);}
   .left{padding-right:12px; min-width:0;}
   .right{min-width:0;}
   .head{gap:10px;padding-bottom:6px;flex-wrap:wrap;}

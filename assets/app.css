@@ -1,0 +1,193 @@
+/* 字源 App 原型 · 移动优先 · 双主题（朱砂宣纸 / 黑白素印） */
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html,body{margin:0;padding:0;}
+
+/* 主题 A：朱砂宣纸（默认） */
+:root{
+  --bg:#e8e4da;         /* 桌面背景 */
+  --paper:#f7f3e9;      /* 屏幕底 */
+  --paper-2:#f1ead9;    /* 卡片底 */
+  --card:#ffffff;       /* 白卡 */
+  --ink:#1a1815;        /* 主文字/黑块 */
+  --ink-soft:#4a453d;   /* 次级文字 */
+  --seal:#8c2b24;       /* 强调色 */
+  --line:#e2dbca;       /* 边线 */
+  --line-2:#e6dfcd;     /* 卡片边线 */
+  --soft:#f4efe2;       /* 浅底 */
+  --divider:#efe9da;    /* 分隔线 */
+  --muted:#9a9386;      /* 弱文字 */
+  --muted-2:#8f887a;    /* 更弱 */
+  --faint:#b7ab93;      /* 极弱 */
+  --frame:#23211e;      /* 手机外框 */
+  --frame-2:#3a3733;
+  --watermark:rgba(140,43,36,.045);
+}
+/* 主题 B：黑白素印 */
+/* 黑白主题下字形图也去色，保持统一 */
+body.mono .hero .glyph img,
+body.mono .zc img,
+body.mono .evo img,
+body.mono .formula img{filter:grayscale(1) contrast(1.15);}
+
+body.mono{
+  --bg:#d9d9d9;
+  --paper:#ffffff;
+  --paper-2:#f6f6f6;
+  --card:#ffffff;
+  --ink:#111111;
+  --ink-soft:#333333;
+  --seal:#111111;
+  --line:#111111;       /* 边框纯黑 */
+  --line-2:#111111;     /* 卡片边框纯黑 */
+  --soft:#f0f0f0;
+  --divider:#111111;    /* 分隔线纯黑 */
+  --muted:#8a8a8a;
+  --muted-2:#777777;
+  --faint:#b5b5b5;
+  --frame:#1c1c1c;
+  --frame-2:#3a3a3a;
+  --watermark:rgba(17,17,17,.045);
+}
+
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+  background:var(--bg);color:var(--ink);
+  display:flex;justify-content:center;gap:36px;flex-wrap:wrap;
+  padding:82px 20px 60px;
+  transition:background .3s,color .3s;
+}
+/* 主题切换控件 */
+.theme-bar{
+  position:fixed;top:0;left:0;right:0;z-index:99;height:58px;
+  background:rgba(255,255,255,.94);backdrop-filter:blur(10px);
+  border-bottom:1px solid rgba(0,0,0,.08);
+  display:flex;align-items:center;justify-content:center;gap:12px;
+  font-size:13px;font-family:-apple-system,"PingFang SC",sans-serif;
+}
+.theme-bar .lab{font-size:12px;color:#8a8a8a;letter-spacing:2px;margin-right:4px;}
+.theme-bar button{
+  font:inherit;font-size:12.5px;padding:7px 18px;border-radius:99px;cursor:pointer;
+  border:1px solid #d5d5d5;background:#fff;color:#555;transition:all .2s;
+}
+.theme-bar button.on{background:#1a1815;color:#fff;border-color:#1a1815;}
+body.mono .theme-bar button.on{background:#111;}
+
+/* 手机外框 */
+.phone{
+  width:390px;height:844px;flex:0 0 auto;
+  background:var(--paper);
+  border-radius:44px;box-shadow:0 18px 50px rgba(26,24,21,.22),0 0 0 10px var(--frame),0 0 0 12px var(--frame-2);
+  overflow:hidden;position:relative;display:flex;flex-direction:column;
+  transition:background .3s;
+}
+.screen{flex:1;overflow-y:auto;overflow-x:hidden;scrollbar-width:none;}
+.screen::-webkit-scrollbar{display:none;}
+/* 状态栏 */
+.status{height:46px;flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;padding:0 26px 0 30px;font-size:13px;font-weight:600;letter-spacing:.3px;}
+.status .icons{display:flex;align-items:center;gap:5px;}
+.status .icons svg{display:block;}
+/* 顶部导航 */
+.nav{display:flex;align-items:center;justify-content:space-between;padding:6px 20px 12px;flex:0 0 auto;}
+.nav .brand{display:flex;align-items:center;gap:9px;}
+.nav .logo{width:32px;height:32px;border:2px solid var(--seal);color:var(--seal);border-radius:7px;display:flex;align-items:center;justify-content:center;font-family:"Kaiti SC","STKaiti","KaiTi",serif;font-size:17px;transform:rotate(-5deg);}
+.nav .brand b{font-family:"Kaiti SC","STKaiti","KaiTi",serif;font-size:21px;letter-spacing:3px;}
+.nav .brand small{display:block;font-size:9px;letter-spacing:2px;color:var(--muted);margin-top:-2px;}
+.nav .round{width:34px;height:34px;border-radius:50%;background:rgba(128,128,128,.1);display:flex;align-items:center;justify-content:center;}
+/* 搜索条 */
+.search{margin:2px 20px 16px;background:var(--card);border:1px solid var(--line);border-radius:14px;height:44px;display:flex;align-items:center;gap:10px;padding:0 14px;color:var(--muted);flex:0 0 auto;}
+.search svg{flex:0 0 auto;}
+.search span{font-size:14px;}
+.search .key{font-size:12px;color:var(--faint);}
+/* 内容区 */
+.body{padding:0 20px 24px;}
+.sec-title{display:flex;align-items:baseline;justify-content:space-between;margin:4px 0 12px;}
+.sec-title b{font-size:17px;font-family:"Kaiti SC","STKaiti","KaiTi",serif;letter-spacing:2px;}
+.sec-title em{font-style:normal;font-size:11px;color:var(--muted);letter-spacing:1px;}
+/* 今日字主卡 */
+.hero{
+  background:var(--paper-2);border:1px solid var(--line);border-radius:20px;
+  padding:18px 18px 16px;margin-bottom:18px;position:relative;overflow:hidden;
+}
+.hero:after{content:"字源";position:absolute;right:-14px;top:-16px;font-family:"Kaiti SC","STKaiti","KaiTi",serif;font-size:92px;color:var(--watermark);letter-spacing:2px;}
+.hero .lab{font-size:11px;color:var(--seal);letter-spacing:3px;margin-bottom:2px;}
+.hero .row{display:flex;align-items:center;gap:14px;}
+.hero .glyph{width:112px;height:82px;flex:0 0 auto;display:flex;align-items:center;justify-content:center;gap:0;}
+.hero .glyph img{height:82px;width:37px;object-fit:contain;}
+.hero .glyph .sep{font-size:13px;color:var(--faint);padding:0 1px;}
+.hero .info{min-width:0;flex:1;}
+.hero .zi{font-family:"Kaiti SC","STKaiti","KaiTi",serif;font-size:32px;line-height:1;letter-spacing:2px;}
+.hero .py{font-size:13px;color:var(--muted);letter-spacing:1px;margin:5px 0 10px;}
+.hero .desc{font-size:12.5px;line-height:1.6;color:var(--ink-soft);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;}
+.hero .go{margin-top:10px;display:inline-flex;align-items:center;gap:4px;background:var(--ink);color:var(--paper);font-size:11px;padding:6px 12px;border-radius:99px;letter-spacing:1px;}
+/* 数字体系条 */
+.stats{display:flex;background:var(--card);border:1px solid var(--line);border-radius:16px;margin-bottom:20px;overflow:hidden;}
+.stats div{flex:1;text-align:center;padding:13px 2px;border-right:1px solid var(--divider);}
+.stats div:last-child{border-right:0;}
+.stats b{display:block;font-family:"Georgia",serif;font-size:22px;color:var(--seal);line-height:1.1;}
+.stats span{font-size:10px;color:var(--muted-2);letter-spacing:1px;}
+/* 分类九宫格 */
+.cats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:20px;}
+.cat{background:var(--card);border:1px solid var(--line-2);border-radius:14px;padding:11px 4px 9px;text-align:center;}
+.cat i{width:38px;height:38px;margin:0 auto 6px;border-radius:11px;background:var(--soft);display:flex;align-items:center;justify-content:center;font-family:"Kaiti SC","STKaiti","KaiTi",serif;font-style:normal;font-size:21px;color:var(--ink);}
+.cat span{font-size:11px;color:var(--ink-soft);}
+.cat:first-child i{background:var(--seal);color:var(--paper);}
+.cards-h{display:flex;gap:10px;overflow-x:auto;margin-right:-20px;padding-right:20px;padding-bottom:4px;}
+.cards-h::-webkit-scrollbar{display:none;}
+.zc{flex:0 0 84px;background:var(--card);border:1px solid var(--line-2);border-radius:14px;padding:8px 4px 9px;text-align:center;}
+.zc img{width:46px;height:46px;object-fit:contain;display:block;margin:0 auto 4px;}
+.zc b{display:block;font-family:"Kaiti SC","STKaiti","KaiTi",serif;font-size:19px;line-height:1.1;}
+.zc span{font-size:10px;color:var(--muted);}
+/* 底部 Tab */
+.tabbar{height:74px;flex:0 0 auto;border-top:1px solid var(--line);background:var(--paper);display:flex;align-items:flex-start;padding-top:9px;}
+.tabbar a{flex:1;text-align:center;color:var(--muted);text-decoration:none;font-size:10px;letter-spacing:1px;}
+.tabbar a svg{display:block;margin:0 auto 3px;}
+.tabbar a.on{color:var(--seal);}
+.home-ind{height:5px;width:120px;background:var(--ink);border-radius:99px;margin:0 auto 6px;}
+/* 字汇页 */
+.chips{display:flex;gap:8px;overflow-x:auto;margin:0 0 14px;flex-wrap:nowrap;}
+.chips::-webkit-scrollbar{display:none;}
+.chip{flex:0 0 auto;padding:7px 14px;border-radius:99px;background:var(--card);border:1px solid var(--line);font-size:12px;color:var(--ink-soft);}
+.chip.on{background:var(--ink);color:var(--paper);border-color:var(--ink);}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;}
+.grid .zc{flex:none;width:100%;}
+/* 详情页 */
+.detail-head{display:flex;align-items:center;justify-content:space-between;padding:4px 0 12px;}
+.detail-head .back{width:30px;height:30px;border-radius:50%;background:rgba(128,128,128,.1);display:flex;align-items:center;justify-content:center;}
+.detail-head b{font-size:15px;letter-spacing:2px;}
+.detail-hero{text-align:center;padding:6px 0 14px;}
+.detail-hero .big{font-family:"Kaiti SC","STKaiti","KaiTi",serif;font-size:72px;line-height:1;}
+.detail-hero .py{font-size:13px;color:var(--muted);letter-spacing:2px;margin-top:4px;}
+.evo{display:flex;justify-content:space-between;align-items:flex-end;gap:2px;background:var(--card);border:1px solid var(--line-2);border-radius:16px;padding:14px 10px 10px;margin-bottom:16px;}
+.evo figure{margin:0;text-align:center;flex:1;min-width:0;}
+.evo img{width:100%;height:50px;object-fit:contain;}
+.evo figcaption{font-size:9px;color:var(--muted);margin-top:4px;white-space:nowrap;}
+.evo .arrow{color:var(--faint);font-size:11px;align-self:center;}
+.card{background:var(--card);border:1px solid var(--line-2);border-radius:16px;padding:15px 16px;margin-bottom:14px;}
+.card h4{margin:0 0 10px;font-size:12px;letter-spacing:3px;color:var(--seal);font-weight:600;display:flex;align-items:center;gap:8px;}
+.card h4:before{content:"";width:14px;height:2px;background:var(--seal);}
+.card p{margin:0 0 9px;font-size:13px;line-height:1.75;color:var(--ink-soft);text-align:justify;}
+.card p:last-child{margin-bottom:0;}
+.formula{display:flex;align-items:center;justify-content:center;gap:10px;background:var(--soft);border-radius:12px;padding:14px 8px;margin-bottom:12px;font-family:"Kaiti SC","STKaiti","KaiTi",serif;}
+.formula img{width:42px;height:42px;object-fit:contain;}
+.formula .op{font-size:22px;color:var(--muted);}
+.formula .res{font-size:36px;color:var(--seal);font-weight:700;}
+/* 我的页 */
+.profile{text-align:center;padding:10px 0 18px;}
+.profile .avatar{width:72px;height:72px;border-radius:50%;background:var(--ink);color:var(--paper);font-family:"Kaiti SC","STKaiti","KaiTi",serif;font-size:30px;display:flex;align-items:center;justify-content:center;margin:0 auto 10px;}
+.profile h3{margin:0;font-family:"Kaiti SC","STKaiti","KaiTi",serif;font-size:22px;letter-spacing:3px;}
+.profile p{margin:5px 0 0;font-size:12px;color:var(--muted-2);line-height:1.6;}
+.pyr{display:flex;flex-direction:column;gap:8px;margin:4px 0 18px;}
+.pyr .lv{background:var(--card);border:1px solid var(--line-2);border-radius:14px;padding:12px 14px;display:flex;align-items:center;gap:12px;}
+.pyr .lv .n{font-family:"Kaiti SC","STKaiti","KaiTi",serif;font-size:22px;color:var(--seal);width:64px;flex:0 0 auto;}
+.pyr .lv:nth-child(2) .n{color:var(--muted-2);}
+.pyr .lv:nth-child(3) .n{color:var(--ink);}
+.pyr .lv .t{font-size:13px;line-height:1.5;}
+.pyr .lv .t small{display:block;color:var(--muted);font-size:11px;margin-top:2px;}
+.list{background:var(--card);border:1px solid var(--line-2);border-radius:16px;overflow:hidden;}
+.list .li{display:flex;align-items:center;justify-content:space-between;padding:13px 16px;border-bottom:1px solid var(--divider);font-size:13px;}
+.list .li:last-child{border-bottom:0;}
+.list .li em{font-style:normal;color:var(--muted);font-size:12px;}
+/* 页面说明 */
+.cap{width:390px;text-align:center;font-size:12px;color:var(--muted-2);line-height:1.6;}
+.cap b{display:block;font-size:14px;color:var(--ink);margin-bottom:4px;letter-spacing:1px;}
+@media(max-width:500px){body{padding:74px 8px 30px;gap:24px;}.phone{transform:scale(.92);transform-origin:top center;margin-bottom:-60px;}}

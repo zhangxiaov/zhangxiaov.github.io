@@ -1,0 +1,170 @@
+/* 字源中文 ·「看懂字→读懂句」学习 App 原型（复用 app.css 手机框/主题/tabbar） */
+
+/* 黑白主题下所有字形图/物体图去色 */
+body.mono .ls-obj img,
+body.mono .ls-step img,
+body.mono .ls-formula img,
+body.mono .ls-sent img,
+body.mono .ls-quiz img,
+body.mono .ls-pyramid img,
+body.mono .ls-big img,
+body.mono .ls-char .pic img{filter:grayscale(1) contrast(1.12);}
+
+/* ---------- 通用小标题 ---------- */
+.ls-kicker{font-size:10px;letter-spacing:3px;color:var(--muted);}
+.ls-hd{display:flex;align-items:center;justify-content:space-between;padding:6px 20px 12px;}
+.ls-hd .t b{font-family:"Kaiti SC","STKaiti","KaiTi",serif;font-size:21px;letter-spacing:2px;display:block;}
+.ls-hd .t small{font-size:10px;color:var(--muted);letter-spacing:1px;}
+.ls-hd .streak{display:flex;align-items:center;gap:4px;background:var(--soft);border:1px solid var(--line);border-radius:99px;padding:5px 11px;font-size:11px;}
+.ls-hd .streak b{color:var(--seal);}
+
+/* ---------- 屏1：今日一句 ---------- */
+.ls-lesson-tag{display:flex;align-items:center;gap:8px;padding:0 20px 12px;font-size:11px;color:var(--muted);}
+.ls-lesson-tag .dot{width:6px;height:6px;border-radius:50%;background:var(--seal);}
+.ls-main{margin:0 18px;background:var(--card);border:1px solid var(--line-2);border-radius:22px;overflow:hidden;box-shadow:0 8px 26px rgba(26,24,21,.06);}
+.ls-obj{height:186px;background:var(--paper-2);display:flex;align-items:center;justify-content:center;position:relative;border-bottom:1px solid var(--divider);}
+.ls-obj img{max-width:76%;max-height:148px;object-fit:contain;}
+.ls-obj .cap{position:absolute;left:14px;top:12px;font-size:10px;letter-spacing:2px;color:var(--muted);background:var(--paper);border:1px solid var(--line);border-radius:99px;padding:4px 10px;}
+.ls-obj .num{position:absolute;right:14px;top:12px;font-family:"Georgia",serif;font-size:11px;color:var(--muted);}
+.ls-sent-body{padding:20px 22px 22px;text-align:center;}
+.ls-sent-body .big{font-family:"Kaiti SC","STKaiti","KaiTi",serif;font-size:38px;line-height:1.25;letter-spacing:2px;}
+.ls-sent-body .big em{font-style:normal;color:var(--seal);border-bottom:2px solid var(--seal);}
+.ls-sent-body .py{font-size:12px;color:var(--muted);margin-top:9px;letter-spacing:.5px;}
+.ls-sent-body .en{font-size:12px;color:var(--ink-soft);margin-top:5px;}
+.ls-cta{display:block;margin:16px 18px 0;background:var(--ink);color:var(--paper);border-radius:15px;padding:15px;text-align:center;font-size:14px;letter-spacing:2px;border:none;width:calc(100% - 36px);cursor:pointer;}
+.ls-cta span{color:var(--paper);opacity:.7;}
+.ls-tip{text-align:center;font-size:10px;color:var(--muted);margin:14px 0 4px;letter-spacing:1px;}
+.ls-tip b{color:var(--seal);}
+
+/* ---------- 屏2：拆字懂句（核心） ---------- */
+.ls-back{display:flex;align-items:center;gap:8px;padding:6px 20px 10px;font-size:13px;color:var(--ink-soft);}
+.ls-back .arr{font-size:18px;color:var(--seal);}
+.ls-quote{margin:0 18px 16px;background:var(--ink);color:var(--paper);border-radius:16px;padding:14px 18px;text-align:center;}
+.ls-quote b{font-family:"Kaiti SC","STKaiti","KaiTi",serif;font-size:23px;letter-spacing:2px;}
+.ls-quote small{display:block;font-size:10px;color:rgba(255,255,255,.55);margin-top:5px;letter-spacing:1px;}
+.ls-steps{padding:0 18px;}
+.ls-step{background:var(--card);border:1px solid var(--line-2);border-radius:16px;padding:13px 15px;margin-bottom:11px;position:relative;}
+.ls-step .no{position:absolute;left:-9px;top:14px;width:20px;height:20px;border-radius:50%;background:var(--seal);color:#fff;font-size:10px;display:flex;align-items:center;justify-content:center;font-family:"Georgia",serif;}
+.ls-step .lab{font-size:9px;letter-spacing:2px;color:var(--muted);margin-bottom:7px;}
+.ls-step .row{display:flex;align-items:center;gap:13px;}
+.ls-step .row img{width:60px;height:60px;object-fit:contain;flex:0 0 auto;background:var(--paper-2);border-radius:10px;border:1px solid var(--line);}
+.ls-step .row .tx{min-width:0;flex:1;}
+.ls-step .row .tx b{font-family:"Kaiti SC","STKaiti","KaiTi",serif;font-size:17px;}
+.ls-step .row .tx p{font-size:11px;color:var(--ink-soft);line-height:1.55;margin:4px 0 0;}
+.ls-formula{display:flex;align-items:center;justify-content:center;gap:8px;background:var(--soft);border:1px dashed var(--seal);border-radius:14px;padding:13px 8px;margin-top:9px;}
+.ls-formula .f{display:flex;flex-direction:column;align-items:center;gap:3px;}
+.ls-formula .f img{width:44px;height:44px;object-fit:contain;}
+.ls-formula .f span{font-family:"Kaiti SC","STKaiti","KaiTi",serif;font-size:13px;}
+.ls-formula .op{font-family:"Georgia",serif;font-size:20px;color:var(--muted);}
+.ls-formula .op.eq{color:var(--seal);font-weight:700;}
+.ls-formula .f.res span{color:var(--seal);font-size:17px;font-weight:700;}
+.ls-result{margin:2px 18px 4px;background:var(--seal);color:#fff;border-radius:14px;padding:14px 16px;display:flex;align-items:center;gap:12px;}
+.ls-result .ic{font-size:22px;}
+.ls-result b{font-size:12px;display:block;line-height:1.5;}
+.ls-result small{font-size:10px;opacity:.8;}
+.ls-note{text-align:center;font-size:10px;color:var(--muted);margin:12px 0 2px;}
+.ls-note b{color:var(--seal);}
+
+/* ---------- 屏3：场景句库 ---------- */
+.ls-search{margin:0 18px 14px;display:flex;align-items:center;gap:9px;background:var(--card);border:1px solid var(--line-2);border-radius:12px;padding:10px 14px;font-size:12px;color:var(--muted);}
+.ls-search svg{flex:0 0 auto;}
+.ls-chips{display:flex;gap:7px;padding:0 18px 14px;flex-wrap:wrap;}
+.ls-chips span{font-size:11px;padding:6px 13px;border-radius:99px;border:1px solid var(--line);color:var(--ink-soft);background:var(--card);}
+.ls-chips span.on{background:var(--ink);color:var(--paper);border-color:var(--ink);}
+.ls-sent-list{padding:0 18px;}
+.ls-sent-card{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line-2);border-radius:14px;padding:11px 13px;margin-bottom:10px;}
+.ls-sent-card img{width:46px;height:46px;object-fit:contain;flex:0 0 auto;background:var(--paper-2);border-radius:9px;border:1px solid var(--line);}
+.ls-sent-card .tx{flex:1;min-width:0;}
+.ls-sent-card .tx b{font-family:"Kaiti SC","STKaiti","KaiTi",serif;font-size:15px;display:block;}
+.ls-sent-card .tx small{font-size:10px;color:var(--muted);}
+.ls-sent-card .tx .fm{display:inline-block;font-size:10px;color:var(--seal);background:var(--soft);border-radius:6px;padding:2px 7px;margin-top:4px;}
+.ls-sent-card .go{color:var(--faint);font-size:16px;}
+
+/* ---------- 屏4：理解测验 ---------- */
+.ls-quiz-top{display:flex;align-items:center;justify-content:space-between;padding:6px 20px 12px;font-size:12px;}
+.ls-quiz-top .bar{width:120px;height:5px;background:var(--divider);border-radius:99px;overflow:hidden;}
+.ls-quiz-top .bar i{display:block;height:100%;width:33%;background:var(--seal);}
+.ls-quiz-body{padding:0 18px;}
+.ls-quiz-obj{background:var(--paper-2);border:1px solid var(--line-2);border-radius:16px;height:150px;display:flex;align-items:center;justify-content:center;gap:6px;margin-bottom:14px;}
+.ls-quiz-obj img{height:110px;object-fit:contain;}
+.ls-q{font-size:14px;line-height:1.6;margin-bottom:6px;}
+.ls-q b{font-family:"Kaiti SC","STKaiti","KaiTi",serif;font-size:20px;letter-spacing:1px;}
+.ls-hint{font-size:11px;color:var(--muted);margin-bottom:14px;}
+.ls-hint em{font-style:normal;color:var(--seal);}
+.ls-opts{display:flex;flex-direction:column;gap:9px;}
+.ls-opt{display:flex;align-items:center;gap:12px;background:var(--card);border:1.5px solid var(--line-2);border-radius:13px;padding:12px 15px;font-size:14px;}
+.ls-opt .k{width:24px;height:24px;border-radius:50%;background:var(--soft);color:var(--ink-soft);display:flex;align-items:center;justify-content:center;font-size:11px;font-family:"Georgia",serif;}
+.ls-opt.right{border-color:var(--seal);background:var(--soft);}
+.ls-opt.right .k{background:var(--seal);color:#fff;}
+.ls-fb{margin-top:14px;background:var(--soft);border:1px solid var(--seal);border-radius:13px;padding:12px 14px;font-size:11px;line-height:1.6;color:var(--ink-soft);}
+.ls-fb b{color:var(--seal);}
+
+/* ---------- 屏5：方法/我的 ---------- */
+.ls-method{margin:0 18px 14px;background:var(--card);border:1px solid var(--line-2);border-radius:16px;overflow:hidden;}
+.ls-method .mh{background:var(--ink);color:var(--paper);padding:11px 15px;font-size:11px;letter-spacing:2px;}
+.ls-cmp{display:flex;}
+.ls-cmp .col{flex:1;padding:13px 14px;}
+.ls-cmp .col + .col{border-left:1px solid var(--divider);}
+.ls-cmp .col .tag{font-size:10px;color:var(--muted);}
+.ls-cmp .col b{font-size:12px;display:block;margin:6px 0;}
+.ls-cmp .col.mine b{color:var(--seal);}
+.ls-cmp .col p{font-size:10px;color:var(--ink-soft);line-height:1.6;margin:0;}
+.ls-pyramid{margin:0 18px 14px;background:var(--card);border:1px solid var(--line-2);border-radius:16px;padding:15px;}
+.ls-pyramid .mh{font-size:11px;letter-spacing:2px;color:var(--muted);margin-bottom:12px;}
+.ls-pyramid .lv{display:flex;align-items:center;gap:11px;margin-bottom:8px;}
+.ls-pyramid .lv .bar{height:30px;border-radius:7px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;letter-spacing:1px;}
+.ls-pyramid .lv:nth-child(2) .bar{background:var(--ink-soft);width:52%;margin:0 auto;}
+.ls-pyramid .lv:nth-child(3) .bar{background:var(--seal);width:32%;margin:0 auto;}
+.ls-pyramid .lv:nth-child(4) .bar{background:var(--ink);width:15%;margin:0 auto;}
+.ls-pyramid .cap{text-align:center;font-size:10px;color:var(--muted);margin-top:6px;line-height:1.6;}
+.ls-author{margin:0 18px;background:var(--paper-2);border:1px solid var(--line);border-radius:14px;padding:13px 15px;display:flex;align-items:center;gap:12px;}
+.ls-author .seal{width:44px;height:44px;flex:0 0 auto;border:2px solid var(--seal);color:var(--seal);border-radius:8px;display:flex;align-items:center;justify-content:center;font-family:"Kaiti SC","STKaiti","KaiTi",serif;font-size:12px;line-height:1.1;text-align:center;transform:rotate(-4deg);}
+.ls-author b{font-family:"Kaiti SC","STKaiti","KaiTi",serif;font-size:15px;}
+.ls-author small{display:block;font-size:10px;color:var(--muted);margin-top:3px;}
+
+/* ---------- 屏2 改版：句子块 + 每字块（轻重分层） ---------- */
+/* 句子块：拼音在上，汉字居中，英文在下 */
+.ls-big{margin:0 18px 12px;background:var(--card);border:1px solid var(--line-2);border-radius:16px;padding:15px 14px 14px;box-shadow:0 6px 20px rgba(26,24,21,.05);}
+.ls-big .py{text-align:center;font-size:12px;color:var(--muted);letter-spacing:1px;}
+.ls-big .han{text-align:center;font-family:"Kaiti SC","STKaiti","KaiTi",serif;font-size:31px;letter-spacing:3px;margin:7px 0 8px;}
+.ls-big .han em{font-style:normal;color:var(--seal);}
+.ls-big .en{text-align:center;font-size:12px;color:var(--ink-soft);}
+.ls-big .div{height:1px;background:var(--divider);margin:11px 0 0;}
+.ls-big .hint{text-align:center;font-size:10px;color:var(--muted);margin-top:9px;letter-spacing:.5px;}
+.ls-big .hint b{color:var(--seal);}
+
+/* 每字块横排：轻(虚词) / 重(关键字) */
+.ls-char-hd{font-size:9px;letter-spacing:2px;color:var(--muted);padding:0 20px 7px;display:flex;justify-content:space-between;}
+.ls-char-hd b{color:var(--seal);font-weight:600;}
+.ls-chars{display:flex;gap:5px;padding:0 14px 12px;}
+.ls-char{flex:1;min-width:0;background:var(--card);border:1px solid var(--line-2);border-radius:11px;padding:9px 2px;text-align:center;}
+.ls-char .c{font-family:"Kaiti SC","STKaiti","KaiTi",serif;font-size:22px;line-height:1;}
+.ls-char .p{font-size:8px;color:var(--muted);margin-top:4px;white-space:nowrap;overflow:hidden;}
+.ls-char .role{font-size:8px;margin-top:6px;line-height:1.25;}
+/* 虚词：灰、弱化 */
+.ls-char.light{opacity:.72;}
+.ls-char.light .role{color:var(--muted);}
+/* 关键字：朱砂框、可点 */
+.ls-char.key{border-color:var(--seal);background:var(--soft);}
+.ls-char.key .c{color:var(--seal);}
+.ls-char.key .role{color:var(--seal);}
+.ls-char.key .pic{height:30px;margin:5px 0 2px;}
+.ls-char.key .pic img{height:30px;width:auto;max-width:100%;object-fit:contain;}
+
+/* 关键字展开区：一次只显示当前点中的字 */
+.ls-detail{margin:0 18px 12px;background:var(--soft);border:1px solid var(--seal);border-radius:15px;padding:13px 14px;}
+.ls-detail .dt{font-size:9px;letter-spacing:2px;color:var(--seal);margin-bottom:9px;display:flex;justify-content:space-between;}
+.ls-detail .dt span{color:var(--muted);letter-spacing:0;}
+.ls-detail .row{display:flex;align-items:center;gap:12px;}
+.ls-detail .row img{width:56px;height:56px;object-fit:contain;flex:0 0 auto;background:var(--card);border:1px solid var(--line);border-radius:9px;}
+.ls-detail .row .tx{min-width:0;flex:1;}
+.ls-detail .row .tx b{font-family:"Kaiti SC","STKaiti","KaiTi",serif;font-size:17px;}
+.ls-detail .row .tx p{font-size:10.5px;color:var(--ink-soft);line-height:1.55;margin:4px 0 0;}
+.ls-detail .fm{display:flex;align-items:center;justify-content:center;gap:7px;margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);}
+.ls-detail .fm .f{display:flex;flex-direction:column;align-items:center;gap:2px;}
+.ls-detail .fm .f img{width:38px;height:38px;object-fit:contain;}
+.ls-detail .fm .f span{font-family:"Kaiti SC","STKaiti","KaiTi",serif;font-size:12px;}
+.ls-detail .fm .op{font-family:"Georgia",serif;font-size:17px;color:var(--muted);}
+.ls-detail .fm .op.eq{color:var(--seal);font-weight:700;}
+.ls-detail .fm .f.res span{color:var(--seal);font-size:15px;font-weight:700;}
+.ls-detail .fm-tx{font-size:10px;color:var(--ink-soft);text-align:center;line-height:1.5;margin-top:8px;}
